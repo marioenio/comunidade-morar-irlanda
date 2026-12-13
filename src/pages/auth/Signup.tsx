@@ -46,6 +46,7 @@ export default function Signup() {
         confirmPassword: '',
         username: '',
         displayName: '',
+        phone: '',
     });
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -116,8 +117,11 @@ export default function Signup() {
     };
 
     const validateForm = (): string | null => {
-        if (!formData.email || !formData.password || !formData.username || !formData.displayName) {
+        if (!formData.email || !formData.password || !formData.username || !formData.displayName || !formData.phone.trim()) {
             return 'All fields are required';
+        }
+        if (formData.phone.replace(/\D/g, '').length < 8 || formData.phone.replace(/\D/g, '').length > 15) {
+            return 'Informe um telefone válido com DDI (8 a 15 dígitos).';
         }
         if (formData.password.length < 6) {
             return 'Password must be at least 6 characters';
@@ -149,7 +153,8 @@ export default function Signup() {
         try {
             const result = await signUp(formData.email, formData.password, {
                 username: formData.username.toLowerCase(),
-                display_name: formData.displayName,
+                display_name: formData.displayName.trim(),
+                phone: formData.phone.trim(),
             });
 
             if (result.requiresEmailConfirmation) {
@@ -343,6 +348,16 @@ export default function Signup() {
                         required
                         disabled={isLoading}
                     />
+                </div>
+
+                <div>
+                    <label htmlFor="phone" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
+                        Telefone com DDI
+                    </label>
+                    <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange}
+                        className="input w-full" placeholder="Ex.: +55 11 99999-9999" autoComplete="tel"
+                        maxLength={30} required disabled={isLoading} />
+                    <p className="mt-1 text-xs text-surface-500">Usaremos seu telefone para administrar seu cadastro. Ele não será exibido no perfil público.</p>
                 </div>
 
                 {/* Username */}

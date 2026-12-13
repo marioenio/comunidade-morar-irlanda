@@ -39,7 +39,7 @@ interface AuthContextType {
     isPremium: boolean;
     isPremiumLoading: boolean;
     // Auth methods
-    signUp: (email: string, password: string, metadata?: { username?: string; display_name?: string }) => Promise<SignUpResult>;
+    signUp: (email: string, password: string, metadata?: { username?: string; display_name?: string; phone?: string }) => Promise<SignUpResult>;
     signIn: (email: string, password: string) => Promise<void>;
     signOut: () => Promise<void>;
     resetPassword: (email: string) => Promise<void>;
@@ -190,7 +190,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const signUp = async (
         email: string,
         password: string,
-        metadata?: { username?: string; display_name?: string }
+        metadata?: { username?: string; display_name?: string; phone?: string }
     ): Promise<SignUpResult> => {
         setIsLoading(true);
         try {
