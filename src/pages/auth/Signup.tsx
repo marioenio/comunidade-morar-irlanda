@@ -26,11 +26,11 @@ function calculatePasswordStrength(password: string): PasswordStrength {
     score = Math.min(score, 4);
 
     const strengths: PasswordStrength[] = [
-        { score: 0, label: 'Too weak', color: 'text-red-500', bgColor: 'bg-red-500' },
-        { score: 1, label: 'Weak', color: 'text-orange-500', bgColor: 'bg-orange-500' },
-        { score: 2, label: 'Fair', color: 'text-yellow-500', bgColor: 'bg-yellow-500' },
-        { score: 3, label: 'Good', color: 'text-lime-500', bgColor: 'bg-lime-500' },
-        { score: 4, label: 'Strong', color: 'text-green-500', bgColor: 'bg-green-500' },
+        { score: 0, label: 'Muito fraca', color: 'text-red-500', bgColor: 'bg-red-500' },
+        { score: 1, label: 'Fraca', color: 'text-orange-500', bgColor: 'bg-orange-500' },
+        { score: 2, label: 'Razoável', color: 'text-yellow-500', bgColor: 'bg-yellow-500' },
+        { score: 3, label: 'Boa', color: 'text-lime-500', bgColor: 'bg-lime-500' },
+        { score: 4, label: 'Forte', color: 'text-green-500', bgColor: 'bg-green-500' },
     ];
 
     return strengths[score];
@@ -91,7 +91,7 @@ export default function Signup() {
             try {
                 const available = await isUsernameAvailable(username);
                 setUsernameStatus(available ? 'available' : 'taken');
-                setUsernameError(available ? null : 'Username is already taken');
+                setUsernameError(available ? null : 'Este nome de usuário já está em uso');
             } catch {
                 setUsernameStatus('idle');
                 setUsernameError(null);
@@ -118,22 +118,22 @@ export default function Signup() {
 
     const validateForm = (): string | null => {
         if (!formData.email || !formData.password || !formData.username || !formData.displayName || !formData.phone.trim()) {
-            return 'All fields are required';
+            return 'Preencha todos os campos';
         }
         if (formData.phone.replace(/\D/g, '').length < 8 || formData.phone.replace(/\D/g, '').length > 15) {
             return 'Informe um telefone válido com DDI (8 a 15 dígitos).';
         }
         if (formData.password.length < 6) {
-            return 'Password must be at least 6 characters';
+            return 'A senha deve ter pelo menos 6 caracteres';
         }
         if (formData.password !== formData.confirmPassword) {
-            return 'Passwords do not match';
+            return 'As senhas não coincidem';
         }
         if (usernameStatus === 'taken') {
-            return 'Username is already taken';
+            return 'Este nome de usuário já está em uso';
         }
         if (usernameStatus === 'invalid') {
-            return usernameError || 'Invalid username';
+            return usernameError || 'Nome de usuário inválido';
         }
         return null;
     };
@@ -181,7 +181,7 @@ export default function Signup() {
             return (
                 <div className="flex items-center gap-1 mt-1 text-surface-500 text-xs">
                     <Loader2 className="w-3 h-3 animate-spin" />
-                    <span>Checking...</span>
+                    <span>Verificando...</span>
                 </div>
             );
         }
@@ -190,7 +190,7 @@ export default function Signup() {
             return (
                 <div className="flex items-center gap-1 mt-1 text-green-600 dark:text-green-400 text-xs">
                     <CheckCircle className="w-3 h-3" />
-                    <span>Available</span>
+                    <span>Disponível</span>
                 </div>
             );
         }
@@ -274,22 +274,22 @@ export default function Signup() {
                         <Mail className="w-7 h-7 text-green-600 dark:text-green-400" />
                     </div>
                     <h1 className="text-xl font-bold text-surface-900 dark:text-surface-100 mb-2">
-                        Check your email
+                        Confira seu e-mail
                     </h1>
                     <p className="text-surface-600 dark:text-surface-400 text-sm mb-4">
-                        We've sent a confirmation link to:
+                        Enviamos um link de confirmação para:
                     </p>
                     <p className="font-medium text-surface-900 dark:text-surface-100 mb-6 break-all">
                         {confirmationEmail}
                     </p>
                     <div className="bg-surface-50 dark:bg-surface-800 rounded-lg p-4 text-left text-sm text-surface-600 dark:text-surface-400 mb-6">
                         <p className="mb-2">
-                            <strong>Next steps:</strong>
+                            <strong>Próximos passos:</strong>
                         </p>
                         <ol className="list-decimal list-inside space-y-1">
-                            <li>Open the email we just sent</li>
-                            <li>Click the confirmation link</li>
-                            <li>Start using {APP_CONFIG.name}!</li>
+                            <li>Abra o e-mail que acabamos de enviar</li>
+                            <li>Clique no link de confirmação</li>
+                            <li>Comece a usar {APP_CONFIG.name}!</li>
                         </ol>
                     </div>
                     <p className="text-xs text-surface-500 dark:text-surface-400 mb-4">
@@ -305,7 +305,7 @@ export default function Signup() {
                         to="/login"
                         className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium"
                     >
-                        Back to login
+                        Voltar para o login
                     </Link>
                 </div>
             </div>
@@ -319,9 +319,9 @@ export default function Signup() {
 
             {/* Header */}
             <div className="text-center mb-6">
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Create an account</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Crie sua conta</h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">
-                    Join the community and start vibing
+                    Faça parte da comunidade Morar na Irlanda
                 </p>
             </div>
 
@@ -344,7 +344,7 @@ export default function Signup() {
                         value={formData.displayName}
                         onChange={handleChange}
                         className="input w-full"
-                        placeholder="Your full name"
+                        placeholder="Seu nome completo"
                         required
                         disabled={isLoading}
                     />
@@ -431,10 +431,10 @@ export default function Signup() {
                     {renderPasswordStrength()}
                 </div>
 
-                {/* Confirm Password */}
+                {/* Confirme sua senha */}
                 <div>
                     <label htmlFor="confirmPassword" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Confirm Password
+                        Confirme sua senha
                     </label>
                     <div className="relative">
                         <input
@@ -465,7 +465,7 @@ export default function Signup() {
                     {formData.confirmPassword && formData.password !== formData.confirmPassword && (
                         <div className="flex items-center gap-1 mt-1 text-red-600 dark:text-red-400 text-xs">
                             <XCircle className="w-3 h-3" />
-                            <span>Passwords do not match</span>
+                            <span>As senhas não coincidem</span>
                         </div>
                     )}
                 </div>
@@ -482,7 +482,7 @@ export default function Signup() {
                             <span>Creating account...</span>
                         </>
                     ) : (
-                        <span>Create Account</span>
+                        <span>Criar conta</span>
                     )}
                 </button>
             </form>

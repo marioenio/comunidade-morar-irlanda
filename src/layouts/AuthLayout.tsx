@@ -43,10 +43,10 @@ export default function AuthLayout() {
                 <div className="relative z-10 max-w-md mx-auto w-full">
                     {/* Logo & Brand */}
                     <div className="flex flex-col items-center gap-2 mb-10">
-                        <img src="/logo-square-sm.png" alt={APP_CONFIG.name} className="w-12 h-12 rounded-xl shadow-lg" />
+                        <img src="/mi-logo.svg" alt={APP_CONFIG.name} className="w-12 h-12 rounded-xl shadow-lg" />
                         <div className="text-center">
                             <h2 className="text-lg font-bold text-surface-900 dark:text-surface-100 leading-tight">{APP_CONFIG.name}</h2>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Community Platform</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">Comunidade Morar na Irlanda</p>
                         </div>
                     </div>
 
@@ -94,9 +94,9 @@ export default function AuthLayout() {
                     </div>
                     ) : (
                         <div className="rounded-2xl border border-amber-200/80 dark:border-amber-800/50 p-6 xl:p-8 text-center">
-                            <h3 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Learn, build, and grow together</h3>
-                            <p className="mt-4 text-surface-600 dark:text-surface-300">{APP_CONFIG.description}</p>
-                            <p className="mt-4 text-sm text-surface-500 dark:text-surface-400">Share your work, exchange ideas, and connect with the community.</p>
+                            <h3 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Sua conexão com a Irlanda começa aqui</h3>
+                            <p className="mt-4 text-surface-600 dark:text-surface-300">Um espaço para trocar experiências, tirar dúvidas e se conectar com brasileiros que vivem ou sonham em morar na Irlanda.</p>
+                            <p className="mt-4 text-sm text-surface-500 dark:text-surface-400">Compartilhe suas histórias, descubra oportunidades e faça parte da comunidade.</p>
                         </div>
                     )}
                 </div>

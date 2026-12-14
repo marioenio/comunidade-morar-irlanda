@@ -172,7 +172,7 @@ export default function Login() {
                     </p>
                     <ol className="text-sm text-surface-600 dark:text-surface-400 space-y-2 list-decimal list-inside">
                         <li>Check your inbox (and spam folder)</li>
-                        <li>Click the confirmation link</li>
+                        <li>Clique no link de confirmação</li>
                         <li>Return here and try logging in again</li>
                     </ol>
                 </div>
@@ -220,7 +220,7 @@ export default function Login() {
                         onClick={handleBackToCredentials}
                         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300 rounded-lg font-medium transition-colors text-sm"
                     >
-                        Back to Login
+                        Voltar para o login
                     </button>
                 </div>
 
@@ -241,8 +241,8 @@ export default function Login() {
 
                 {/* Header */}
                 <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{APP_CONFIG.demo.enabled ? 'Explore Roost' : 'Welcome back'}</h1>
-                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">{APP_CONFIG.demo.enabled ? 'A sample community, ready for you to explore.' : 'Sign in to your account to continue'}</p>
+                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{APP_CONFIG.demo.enabled ? 'Explore Roost' : 'Que bom ter você de volta'}</h1>
+                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">{APP_CONFIG.demo.enabled ? 'A sample community, ready for you to explore.' : 'Entre na sua conta para continuar'}</p>
                 </div>
 
                 {APP_CONFIG.demo.enabled && <p className="mb-6 rounded-xl bg-primary-50 p-4 text-sm text-primary-800 dark:bg-primary-900/30 dark:text-primary-200">Use the prefilled shared login below. This demo is read-only: accounts, content, and files cannot be changed. All people and community content are examples.</p>}
@@ -276,7 +276,7 @@ export default function Login() {
                     {/* Password field */}
                     <div>
                         <label htmlFor="password" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Password
+                            Senha
                         </label>
                         <div className="relative">
                             <input
@@ -284,7 +284,7 @@ export default function Login() {
                                 type={showPassword ? 'text' : 'password'}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
+                                placeholder="Digite sua senha"
                                 required
                                 className="input w-full pr-10"
                                 disabled={isLoading}
@@ -309,7 +309,7 @@ export default function Login() {
                             to="/forgot-password"
                             className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                         >
-                            Forgot password?
+                            Esqueceu sua senha?
                         </Link>
                     </div>}
 
@@ -322,10 +322,10 @@ export default function Login() {
                         {isLoading ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                <span>Signing in...</span>
+                                <span>Entrando...</span>
                             </>
                         ) : (
-                            <span>{APP_CONFIG.demo.enabled ? 'Explore the demo' : 'Sign In'}</span>
+                            <span>{APP_CONFIG.demo.enabled ? 'Explore the demo' : 'Entrar'}</span>
                         )}
                     </button>
                 </form>
@@ -396,14 +396,14 @@ export default function Login() {
                 </button>
             </form>
 
-            {/* Back to login */}
+            {/* Voltar para o login */}
             <div className="mt-6 text-center">
                 <button
                     type="button"
                     onClick={handleBackToCredentials}
                     className="text-sm text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
                 >
-                    &larr; Back to login
+                    &larr; Voltar para o login
                 </button>
             </div>
         </div>
