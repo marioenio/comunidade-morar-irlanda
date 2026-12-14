@@ -103,7 +103,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
         applyFavicon(merged.favicon_url);
 
         // Update document title
-        document.title = `${merged.site_name} - Community Platform`;
+        document.title = `${merged.site_name} - Comunidade`;
       }
     } catch (error) {
       console.error('Error loading site settings:', error);
@@ -140,7 +140,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
     setSettings(newSettings);
     applyPrimaryColor(newSettings.primary_color);
     applyFavicon(newSettings.favicon_url);
-    document.title = `${newSettings.site_name} - Community Platform`;
+    document.title = `${newSettings.site_name} - Comunidade`;
   }, [settings]);
 
   const uploadBrandingAsset = useCallback(async (file: File, type: 'logo' | 'logo_dark' | 'favicon'): Promise<string> => {

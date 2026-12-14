@@ -124,7 +124,7 @@ export default function Login() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Login
+                Entrar
             </Link>
             {APP_CONFIG.features.signup && (
                 <Link
@@ -135,7 +135,7 @@ export default function Login() {
                             : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                     }`}
                 >
-                    Sign Up
+                    Criar conta
                 </Link>
             )}
         </div>
@@ -226,7 +226,7 @@ export default function Login() {
 
                 {/* Help text */}
                 <p className="text-xs text-surface-500 mt-6 text-center">
-                    Didn't receive the email? Check your spam folder or try resending.
+                    Não recebeu o e-mail? Confira a caixa de spam ou try resending.
                 </p>
             </div>
         );

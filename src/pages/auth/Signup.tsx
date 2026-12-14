@@ -74,13 +74,13 @@ export default function Signup() {
 
         if (username.length < 3) {
             setUsernameStatus('invalid');
-            setUsernameError('Username must be at least 3 characters');
+            setUsernameError('O nome de usuário deve ter pelo menos 3 caracteres');
             return;
         }
 
         if (!isValidUsername(username)) {
             setUsernameStatus('invalid');
-            setUsernameError('Only letters, numbers, underscores, and hyphens allowed');
+            setUsernameError('Use apenas letras, números, sublinhados e hífens');
             return;
         }
 
@@ -166,7 +166,7 @@ export default function Signup() {
                 navigate('/');
             }
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to create account';
+            const message = err instanceof Error ? err.message : 'Não foi possível criar a conta';
             setError(message);
         } finally {
             setIsLoading(false);
@@ -250,7 +250,7 @@ export default function Signup() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Login
+                Entrar
             </Link>
             <Link
                 to="/signup"
@@ -260,7 +260,7 @@ export default function Signup() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Sign Up
+                Criar conta
             </Link>
         </div>
     );
@@ -293,12 +293,12 @@ export default function Signup() {
                         </ol>
                     </div>
                     <p className="text-xs text-surface-500 dark:text-surface-400 mb-4">
-                        Didn't receive the email? Check your spam folder or{' '}
+                        Não recebeu o e-mail? Confira a caixa de spam ou{' '}
                         <button
                             onClick={() => setEmailConfirmationSent(false)}
                             className="text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium"
                         >
-                            try again
+                            tente novamente
                         </button>
                     </p>
                     <Link
@@ -363,7 +363,7 @@ export default function Signup() {
                 {/* Username */}
                 <div>
                     <label htmlFor="username" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Username
+                        Nome de usuário
                     </label>
                     <input
                         type="text"
@@ -406,7 +406,7 @@ export default function Signup() {
                 {/* Password */}
                 <div>
                     <label htmlFor="password" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Password
+                        Senha
                     </label>
                     <div className="relative">
                         <input
@@ -416,7 +416,7 @@ export default function Signup() {
                             value={formData.password}
                             onChange={handleChange}
                             className="input w-full pr-10"
-                            placeholder="Min. 6 characters"
+                            placeholder="Mínimo de 6 caracteres"
                             required
                             disabled={isLoading}
                         />
@@ -450,7 +450,7 @@ export default function Signup() {
                                     ? 'border-green-500 focus:ring-green-500'
                                     : ''
                             }`}
-                            placeholder="Confirm your password"
+                            placeholder="Confirme sua senha"
                             required
                             disabled={isLoading}
                         />
@@ -479,7 +479,7 @@ export default function Signup() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Creating account...</span>
+                            <span>Criando conta...</span>
                         </>
                     ) : (
                         <span>Criar conta</span>
