@@ -45,7 +45,7 @@ export default function AuthLayout() {
                     <div className="flex flex-col items-center gap-2 mb-10">
                         <img src="/mi-logo.svg" alt={APP_CONFIG.name} className="w-12 h-12 rounded-xl shadow-lg" />
                         <div className="text-center">
-                            <h2 className="text-lg font-bold text-surface-900 dark:text-surface-100 leading-tight">{APP_CONFIG.name}</h2>
+                            <h2 className="text-lg font-bold text-surface-900 dark:text-surface-100 leading-tight">Comunidade Morar na Irlanda</h2>
                             <p className="text-xs text-surface-500 dark:text-surface-400">Comunidade Morar na Irlanda</p>
                         </div>
                     </div>
