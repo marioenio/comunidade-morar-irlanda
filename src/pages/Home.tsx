@@ -43,14 +43,14 @@ export default function Home() {
             <div className={`hidden lg:block fixed ${APP_CONFIG.demo.enabled ? 'top-28 h-[calc(100vh-7rem)]' : 'top-16 h-[calc(100vh-4rem)]'} right-0 w-80 overflow-y-auto scrollbar-thin p-4 space-y-6 bg-white dark:bg-surface-900 border-l border-surface-200 dark:border-surface-800`}>
                 {/* About card */}
                 <div className="card p-6 shadow-none">
-                    <h2 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">About</h2>
+                    <h2 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">Sobre</h2>
                     <p className="text-surface-600 dark:text-surface-400 text-sm mb-4">
-                        Welcome to {APP_CONFIG.name}! {APP_CONFIG.description}
+                        Bem-vindo à Comunidade Morar na Irlanda! Um espaço para trocar experiências, tirar dúvidas e se conectar com brasileiros que vivem ou sonham em morar na Irlanda.
                     </p>
                     <div className="flex items-center gap-6 text-sm">
                         <div className="flex items-center gap-2">
                             <Users className="w-4 h-4 text-surface-400 dark:text-surface-500" />
-                            <span className="text-surface-600 dark:text-surface-400">{membersCount} Members</span>
+                            <span className="text-surface-600 dark:text-surface-400">{membersCount} membros</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
@@ -60,7 +60,7 @@ export default function Home() {
                 </div>
 
                 {/* Leaderboard card */}
-                <LeaderboardCard period={30} limit={10} title="Top Contributors" />
+                <LeaderboardCard period={30} limit={10} title="Membros em destaque" />
 
                 {/* Community Members Widget */}
                 <CommunityMembersWidget />
@@ -104,10 +104,10 @@ export default function Home() {
                     {/* Welcome message */}
                     <div className="card p-6 shadow-none">
                         <h1 className="text-md md:text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Welcome back, {profile?.display_name || 'there'}! 👋
+                            Que bom ter você de volta, {profile?.display_name || 'there'}! 👋
                         </h1>
                         <p className="text-surface-500 dark:text-surface-400 mt-1 text-xs   md:text-base">
-                            {APP_CONFIG.demo.enabled ? 'Explore the feed, meet the members, and find your next classroom.' : 'What would you like to share with the community today?'}
+                            {APP_CONFIG.demo.enabled ? 'Explore the feed, meet the members, and find your next classroom.' : 'O que você gostaria de compartilhar com a comunidade hoje?'}
                         </p>
                     </div>
 

@@ -138,7 +138,7 @@ function TopNav() {
 
                     {/* Search bar - Desktop (takes more space now) */}
                     <div className="hidden md:flex flex-1 max-w-full lg:max-w-4xl">
-                        <GlobalSearch className="w-full" placeholder="Search members, posts, classrooms..." />
+                        <GlobalSearch className="w-full" placeholder="Buscar membros, publicações e salas..." />
                     </div>
 
                     {/* Right section */}
@@ -334,7 +334,7 @@ function TopNav() {
                     <div className="md:hidden py-3 border-t border-surface-100 dark:border-surface-700">
                         <GlobalSearch
                             className="w-full"
-                            placeholder="Search members, posts, classrooms..."
+                            placeholder="Buscar membros, publicações e salas..."
                             autoFocus
                             onClose={() => setIsSearchOpen(false)}
                         />

@@ -473,7 +473,7 @@ export default function PostFeed({
                         onClick={() => setIsModalOpen(true)}
                         className="flex-1 text-left px-4 py-2.5 bg-surface-100 dark:bg-surface-800 rounded-lg text-surface-400 dark:text-surface-500 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
                     >
-                        Write something...
+                        Escreva algo...
                     </button>
                 </div>
             </div>}
@@ -588,16 +588,16 @@ export default function PostFeed({
                                     <div className="w-16 h-16 bg-primary-50 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
                                         <UserPlus className="w-8 h-8 text-primary-500" />
                                     </div>
-                                    <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">Your feed is empty</h3>
+                                    <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">Seu feed está vazio</h3>
                                     <p className="text-surface-500 dark:text-surface-400 mb-4">
-                                        Follow community members to see their posts here. Admin and moderator posts will always appear.
+                                        Siga membros da comunidade para ver suas publicações aqui. Publicações de administradores e moderadores sempre aparecem.
                                     </p>
                                     <Link
                                         to="/explore"
                                         className="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                                     >
                                         <Compass className="w-4 h-4" />
-                                        Explore Posts
+                                        Explorar publicações
                                     </Link>
                                 </div>
                             ) : (

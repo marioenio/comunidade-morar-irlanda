@@ -4,7 +4,7 @@ import { getNavigationItems } from './items';
 describe('shared desktop and mobile navigation', () => {
     it('includes every enabled feature with access for all members', () => {
         const items = getNavigationItems(() => 'all');
-        expect(items.find(item => item.href === '/roadmap')?.name).toBe('Roadmap & Issues');
+        expect(items.find(item => item.href === '/roadmap')?.name).toBe('Sugestões');
         expect(items.find(item => item.href === '/live')?.premiumOnly).toBe(false);
         expect(items.find(item => item.href === '/activations')?.premiumOnly).toBe(false);
         expect(items.find(item => item.href === '/calendar')?.premiumOnly).toBe(true);

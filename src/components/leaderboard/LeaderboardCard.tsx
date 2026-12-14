@@ -81,7 +81,7 @@ export default function LeaderboardCard({
                 {leaderboard.length === 0 ? (
                     <div className="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                         <Award size={32} className="mx-auto mb-2 opacity-20" />
-                        <p className="text-sm">No data yet</p>
+                        <p className="text-sm">Ainda não há dados</p>
                     </div>
                 ) : (
                     leaderboard.map((entry) => (

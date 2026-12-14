@@ -13,7 +13,7 @@ describe('community members widget', () => {
         vi.mocked(searchMembers).mockResolvedValue([]);
         render(<MemoryRouter><CommunityMembersWidget /></MemoryRouter>);
         await waitFor(() => expect(searchMembers).toHaveBeenCalledTimes(1));
-        fireEvent.click(screen.getByRole('button', { name: 'Newest' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Mais recentes' }));
         await waitFor(() => expect(searchMembers).toHaveBeenCalledTimes(2));
         expect(searchMembers).toHaveBeenLastCalledWith({ sort: 'newest', limit: 5 });
     });
@@ -24,7 +24,7 @@ describe('community members widget', () => {
             ? Promise.resolve([{ id: 'new', username: 'new', display_name: 'Newest Member' } as Profile])
             : new Promise(resolve => { finishOld = resolve; }));
         const { container } = render(<MemoryRouter><CommunityMembersWidget /></MemoryRouter>);
-        fireEvent.click(screen.getByRole('button', { name: 'Newest' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Mais recentes' }));
         await screen.findByText('Newest Member');
         await act(async () => finishOld([{ id: 'old', username: 'old', display_name: 'Old Member' } as Profile]));
         expect(screen.queryByText('Old Member')).toBeNull();

@@ -12,18 +12,18 @@ interface NavItem {
 }
 
 const items: NavItem[] = [
-    { name: 'Home', href: '/', icon: Home },
-    { name: 'Explore', href: '/explore', icon: Compass },
-    { name: 'Classrooms', href: '/classrooms', icon: BookOpen },
-    { name: 'Showcase', href: '/showcase', icon: Rocket, featureKey: 'showcase' },
-    { name: 'Calendar', href: '/calendar', icon: Calendar, premiumOnly: true },
-    { name: 'Members', href: '/members', icon: Users },
-    { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
-    { name: 'Messages', href: '/messages', icon: MessageSquare, premiumOnly: true },
-    { name: 'Live Room', href: '/live', icon: Radio, premiumOnly: true, featureKey: 'live_room' },
-    { name: 'Activations', href: '/activations', icon: Key, premiumOnly: true, featureKey: 'activations' },
-    { name: 'Roadmap & Issues', href: '/roadmap', icon: Lightbulb, featureKey: 'roadmap' },
-    { name: 'Guide', href: '/guide', icon: HelpCircle },
+    { name: 'Início', href: '/', icon: Home },
+    { name: 'Explorar', href: '/explore', icon: Compass },
+    { name: 'Salas', href: '/classrooms', icon: BookOpen },
+    { name: 'Projetos', href: '/showcase', icon: Rocket, featureKey: 'showcase' },
+    { name: 'Calendário', href: '/calendar', icon: Calendar, premiumOnly: true },
+    { name: 'Membros', href: '/members', icon: Users },
+    { name: 'Ranking', href: '/leaderboard', icon: Trophy },
+    { name: 'Mensagens', href: '/messages', icon: MessageSquare, premiumOnly: true },
+    { name: 'Ao vivo', href: '/live', icon: Radio, premiumOnly: true, featureKey: 'live_room' },
+    { name: 'Ativações', href: '/activations', icon: Key, premiumOnly: true, featureKey: 'activations' },
+    { name: 'Sugestões', href: '/roadmap', icon: Lightbulb, featureKey: 'roadmap' },
+    { name: 'Guia', href: '/guide', icon: HelpCircle },
 ];
 
 // Both menus use the same feature and membership rules, without changing the source items.
