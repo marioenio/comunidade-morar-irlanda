@@ -123,8 +123,8 @@ export default function Signup() {
         if (formData.phone.replace(/\D/g, '').length < 8 || formData.phone.replace(/\D/g, '').length > 15) {
             return 'Informe um telefone válido com DDI (8 a 15 dígitos).';
         }
-        if (formData.password.length < 6) {
-            return 'A senha deve ter pelo menos 6 caracteres';
+        if (formData.password.length < 12) {
+            return 'A senha deve ter pelo menos 12 caracteres';
         }
         if (formData.password !== formData.confirmPassword) {
             return 'As senhas não coincidem';
@@ -416,7 +416,7 @@ export default function Signup() {
                             value={formData.password}
                             onChange={handleChange}
                             className="input w-full pr-10"
-                            placeholder="Mínimo de 6 caracteres"
+                            placeholder="Mínimo de 12 caracteres"
                             required
                             disabled={isLoading}
                         />
